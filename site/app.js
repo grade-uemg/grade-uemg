@@ -164,6 +164,18 @@ function pintarGrade() {
       <button class="link" data-acao="atividades">Ver e registrar horas</button>
     </div>`;
   $('.rola').scrollLeft = rolagem;
+  destacarDestravadas();
+}
+let travadasAntes = null; // as travadas do ultimo desenho da grade
+function destacarDestravadas() {
+  const travadas = new Set(cur.disciplinas.filter(d => sit(d.id) === 'travada').map(d => d.id));
+  const novas = [...travadasAntes || []].filter(id => !travadas.has(id));
+  novas.forEach((id, i) => {
+    const card = $(`.card[data-id="${id}"]`);
+    card.classList.add('destravou');
+    card.style.animationDelay = `${Math.min(i, 14) * 40}ms`; // com muitas de uma vez, a espera nao cresce sem fim
+  });
+  travadasAntes = travadas;
 }
 
 // Acende a cadeia da materia e desenha as ligacoes
